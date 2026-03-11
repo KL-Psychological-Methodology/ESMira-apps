@@ -59,7 +59,7 @@
 "available_languages" = "Deze studie is beschikbaar in de volgende talen:";
 
 /* Needs to be short */
-"ios_info_missed_notifications" = "%1$d gemiste notificaties.";
+"ios_info_missed_notifications" = "%1$d gemiste meldingen.";
 "info_model_settings" = "Om ervoor te zorgen dat ESMira meldingen vanuit de achtergrond kan versturen, zijn er speciale instellingen nodig voor jouw telefoonmodel. Tik hieronder op \"Apparaatspecifieke setup openen\" om je telefooninstellingen te openen.";
 "info_notification_setup_failed" = "Het is zeer waarschijnlijk dat je telefoon geen meldingen voor deze studie zal kunnen ontvangen. Je telefoon kan speciale instellingen hebben waar wij niet van op de hoogte zijn. Neem contact op met de onderzoeker van de studie of met de app-ontwikkelaar (en vermeld het telefoonmodel dat je gebruikt) om een oplossing te vinden.";
 "info_update_failed" = "Er is een fout opgetreden tijdens het bijwerken van je studies";
