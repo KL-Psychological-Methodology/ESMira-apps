@@ -113,7 +113,7 @@
     <string name="informed_consent_desc">Om door te gaan, lees de toestemmingsverklaring en ga akkoord.</string>
     <string name="messages">Berichten</string>
     <string name="leave">Verlaten</string>
-    <string name="leave_study">Verlaat de studie</string>
+    <string name="leave_study">Studie verlaten</string>
     <string name="load_backup">Back-up laden</string>
     <string name="new_message">Nieuw bericht</string>
     <string name="next_notifications">Volgende meldingen</string>
