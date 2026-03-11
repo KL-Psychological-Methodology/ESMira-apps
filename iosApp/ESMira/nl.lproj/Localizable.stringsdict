@@ -13,11 +13,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>1$d</string>
 			<key>zero</key>
-			<string>Beloningen voor deze studie zijn nog niet actief. Ze zullen binnenkort beschikbaar zijn.</string>
-			<key>one</key>
-			<string>Beloningen voor deze studie zijn nog niet actief. Ze zullen over één dag beschikbaar zijn.</string>
+			<string>Beloningen voor deze studie zijn nog niet actief. Ze zullen over een dag beschikbaar zijn.</string>
 			<key>other</key>
-			<string>Beloningen voor deze studie zijn nog niet actief. Ze zullen over %1$d dagen beschikbaar zijn.</string>
+			<string>De beloningen voor deze studie zijn nog niet actief. Ze zouden binnenkort beschikbaar moeten zijn.</string>
 		</dict>
 	</dict>
 	<key>ios_info_missed_notifications</key>
