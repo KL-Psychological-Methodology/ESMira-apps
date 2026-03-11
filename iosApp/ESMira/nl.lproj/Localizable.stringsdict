@@ -5,7 +5,7 @@
 	<key>info_reward_is_not_active_yet</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
-		<string>Beloningen voor deze studie zijn nog niet actief. Ze zullen binnenkort beschikbaar zijn.</string>
+		<string>De beloningen voor deze studie zijn nog niet actief. Ze zouden binnenkort beschikbaar moeten zijn.</string>
 		<key>days</key>
 		<dict>
 			<key>NSStringFormatSpecTypeKey</key>
@@ -23,7 +23,7 @@
 	<key>ios_info_missed_notifications</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
-		<string>%#@notifications@</string>
+		<string>%#@meldingen@</string>
 		<key>notifications</key>
 		<dict>
 			<key>NSStringFormatSpecTypeKey</key>
