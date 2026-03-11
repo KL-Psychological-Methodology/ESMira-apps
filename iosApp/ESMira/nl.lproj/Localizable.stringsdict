@@ -29,11 +29,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>1$d</string>
 			<key>zero</key>
-			<string>Geen gemiste meldingen.</string>
-			<key>one</key>
 			<string>1 gemiste melding.</string>
 			<key>other</key>
-			<string>%1$d gemiste meldingen.</string>
+			<string>Geen gemiste meldingen.</string>
 		</dict>
 	</dict>
 </dict>
