@@ -31,9 +31,9 @@
 			<key>zero</key>
 			<string>Herhangi bir bildirim yok.</string>
 			<key>one</key>
-			<string>1 bildirim bekliyor.</string>
+			<string>1 bildirim.</string>
 			<key>other</key>
-			<string>%1$d bildirim bekliyor.</string>
+			<string>%1$d bildirim.</string>
 		</dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@notifications@</string>
