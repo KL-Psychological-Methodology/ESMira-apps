@@ -141,7 +141,7 @@
 "welcome_accessKey_question" = "Heb je een toegangscode?";
 "welcome_exit_questionDesc" = "Om ESMira te gebruiken, moet je eerst aan een studie deelnemen.";
 "welcome_exit_questionTitle" = "Wil je echt annuleren?";
-"welcome_first_instructions" = "Welkom bij ESMira, de anonieme vragenlijstassistent.\n\nOm te starten, selecteer een studie en neem deel.\nDeze dialoog helpt je daarbij.";
+"welcome_first_instructions" = "Welkom bij ESMira, de anonieme vragenlijstassistent.\n\nSelecteer een studie en neem deel om te beginnen.\nDit dialoogvenster helpt je verder.";
 "welcome_hello" = "Hallo!";
 "welcome_join_public_study" = "Nee, deelnemen aan een openbare studie";
 "welcome_qr_instructions" = "Houd de QR-code ongeveer 30 cm voor de camera van je smartphone zodat hij zichtbaar is op het scherm.\nESMira scant de code automatisch zodra de camera heeft scherpgesteld.";
