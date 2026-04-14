@@ -5,4 +5,22 @@
     <string name="close">Închide</string>
     <string name="add_a_study">Participă la un nou studiu</string>
     <string name="colon_next_expected_notification">Următoarea notificare programată:</string>
+    <string name="settings">Setări</string>
+    <string name="messages">Mesaje</string>
+    <string name="please_select">Vă rugăm să selectați</string>
+    <string name="questionnaires">Chestionare</string>
+    <string name="reload">Reîncarcă</string>
+    <string name="save">Salvează</string>
+    <string name="send">Trimite</string>
+    <string name="today">Astăzi</string>
+    <string name="user_id">ID utilizator</string>
+    <string name="no">Nu</string>
+    <string name="i_agree">Sunt de acord</string>
+    <string name="info_required">* câmp obligatoriu</string>
+    <string name="informed_consent">Consimțământ informat</string>
+    <string name="statistics">Statistici</string>
+    <string name="yes">Da</string>
+    <string name="delete_study">Șterge studiul</string>
+    <string name="study_description">Descrierea studiului</string>
+    <string name="yesterday">Ieri</string>
 </resources>
