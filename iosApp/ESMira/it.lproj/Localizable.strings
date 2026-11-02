@@ -6,7 +6,7 @@
 "notification_setup_desc" = "Le notifiche vengono utilizzate per invitare a compilare i questionari in tempi prestabiliti. Non riceverete più alcuna notifica quando lo studio sarà terminato.";
 "notification_permission_check" = "Premere \"Abilita notifiche\" per verificare se ESMira ha il permesso di inviare notifiche.";
 "notification_test_desc" = "Questa è una notifica di prova per verificare che ESMira possa effettivamente inviare notifiche.";
-"ios_version" = "Versione: %1$s, %2$s";
+"ios_version" = "Versione: %1$@, %2$@";
 "add" = "Aggiungi";
 "back" = "Indietro";
 "backup" = "Backup";
