@@ -306,4 +306,26 @@
     <string name="duration_hours_abbreviation">H:</string>
     <string name="duration_minutes_abbreviation">M:</string>
     <string name="option_other">Altro</string>
+    <string name="hint_missing_fields">Potrebbe aver saltato una domanda.</string>
+    <string name="faqs">FAQ</string>
+    <string name="notification_unavailable_title_expired">Notifica scaduta</string>
+    <string name="notification_unavailable_title_os">Questionario non disponibile sul tuo telefono</string>
+    <string name="notification_unavailable_title_empty">Questionario vuoto</string>
+    <string name="notification_unavailable_info_phone_type">Questo questionario non è disponibile sul tuo sistema operativo.</string>
+    <string name="available_languages">Questo studio è disponibile nelle seguenti lingue:</string>
+    <string name="change_language">Cambia lingua</string>
+    <string name="reward_code_request">Richiedi codice ricompensa</string>
+    <string name="reward_code_request_action">Richiedi</string>
+    <string name="notification_unavailable_title">Questionario attualmente non disponibile</string>
+    <string name="notification_unavailable_info">Questo questionario non è attualmente disponibile. Non è necessaria alcuna ulteriore azione.</string>
+    <string name="frequently_asked_questions">Domande frequenti</string>
+    <string name="notification_unavailable_title_filled_out">Questionario già compilato</string>
+    <string name="notification_unavailable_info_already_filled_out">Questo questionario può essere compilato una sola volta per notifica. Hai già compilato questo questionario, ma ESMira non è riuscita a rimuovere la notifica. Non è necessaria alcuna ulteriore azione.</string>
+    <string name="select_language_instruction">Seleziona la lingua in cui deve essere visualizzato lo studio. Tieni presente che questa impostazione influisce solo sul testo dello studio stesso. L\'interfaccia dell\'applicazione dipende dalla lingua di sistema e non cambierà.</string>
+    <string name="notification_unavailable_info_completion_frequency">Questo questionario richiede che trascorrano almeno %1$d minuti tra una compilazione e l\'altra. L\'hai completato l\'ultima volta %2$d minuti fa e pertanto non puoi accedervi in questo momento. Non è necessaria alcuna ulteriore azione.</string>
+    <string name="notification_unavailable_info_notification_timeout">Questo questionario può essere compilato solo entro %1$d minuti dall\'invio della notifica. ESMira non è riuscita a rimuovere la notifica e ci hai cliccato sopra dopo %2$d minuti. Non è necessaria alcuna ulteriore azione.</string>
+    <string name="notification_unavailable_info_empty_questionnaire">Questo questionario è vuoto. I ricercatori non lo hanno ancora riempito di contenuti e pertanto non è disponibile. Non è necessaria alcuna ulteriore azione.</string>
+    <string name="notification_unavailable_info_script_filter">Questo questionario non è attualmente disponibile a causa di una condizione dinamica impostata dai ricercatori. Questa condizione potrebbe essere cambiata dall\'invio della notifica e ESMira non è riuscita a rimuoverla. Non è necessaria alcuna ulteriore azione.</string>
+    <string name="notification_unavailable_info_inactive">Questo questionario non è più disponibile da quando è stata inviata la notifica e ESMira non è riuscita a rimuoverla. Non è necessaria alcuna ulteriore azione.</string>
+    <string name="reward_generate_code">Genera codice ricompensa</string>
 </resources>
