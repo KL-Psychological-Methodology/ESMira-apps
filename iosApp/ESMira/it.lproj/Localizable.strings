@@ -24,7 +24,7 @@
 "colon_next_expected_notification" = "Prossima notifica prevista:";
 "colon_password" = "Password:";
 "delete_" = "Cancellare";
-"ios_contact_email" = "Contatto %1$s";
+"ios_contact_email" = "Contatto %1$@";
 "delete_statistics" = "Cancellare le statistiche";
 "desc_update_schedules" = "Modificare la programmazione del tuo studio";
 "desc_update_studies" = "Aggiornare le impostazioni dei tuoi studi";
@@ -62,11 +62,11 @@
 "info_no_studies_joined" = "Non hai aderito ad alcuno studio.";
 "info_no_questionnaires" = "Al momento non sono disponibili questionari…";
 "info_nothing_to_sync" = "Niente da sincronizzare";
-"ios_info_copied_x_to_clipboard" = "Copia \"%1$s\" negli appunti";
+"ios_info_copied_x_to_clipboard" = "Copia \"%1$@\" negli appunti";
 
 /* Needs to be short */
 "ios_info_missed_notifications" = "%1$d notifiche mancate.";
-"ios_info_no_studies_withAccessKey" = "Impossibile trovare studi con la chiave di accesso \"%1$s\" su questo server.";
+"ios_info_no_studies_withAccessKey" = "Impossibile trovare studi con la chiave di accesso \"%1$@\" su questo server.";
 "info_questionnaire_success" = "Le voci sono state salvate con successo!";
 "info_required" = "* input richiesto";
 "info_schedule_changed_after_one_day" = "Le modifiche avranno effetto dopo un giorno.";
@@ -80,7 +80,7 @@
 "info_update_failed" = "Si è verificato un errore durante l'aggiornamento degli studi";
 "informed_consent" = "Consenso informato";
 "informed_consent_desc" = "Per continuare, leggere il consenso informato e accettare.";
-"ios_info_study_updated" = "%1$s è stato aggiornato!";
+"ios_info_study_updated" = "%1$@ è stato aggiornato!";
 "ios_backgroundRefresh" = "Aggiornamento dell'app in background";
 "info_number_to_sync" = "Si dispone di %1$d set di dati non sincronizzati";
 "leave" = "Abbandonare";
@@ -219,3 +219,34 @@
 "duration_hours_abbreviation" = "H:";
 "duration_minutes_abbreviation" = "M:";
 "option_other" = "Altro";
+"hint_missing_fields" = "Potrebbe aver saltato una domanda.";
+"measured_noise_level" = "Livello di rumore misurato: %1$@ dBFS";
+"faqs" = "FAQ";
+"change_language" = "Cambia lingua";
+"notification_expired_title" = "Notifica scaduta";
+"notification_expired_info" = "La notifica selezionata è scaduta e il questionario associato non è attualmente disponibile.";
+"studies" = "Studi";
+"notification_unavailable_title" = "Questionario attualmente non disponibile";
+"notification_unavailable_title_expired" = "Notifica scaduta";
+"notification_unavailable_title_filled_out" = "Questionario già compilato";
+"notification_unavailable_title_empty" = "Questionario vuoto";
+"notification_unavailable_info" = "Questo questionario non è attualmente disponibile. Non è necessaria alcuna ulteriore azione.";
+"notification_unavailable_info_completion_frequency" = "Questo questionario richiede che trascorrano almeno %1$d minuti tra una compilazione e l'altra. L'hai completato l'ultima volta %2$d minuti fa e pertanto non puoi accedervi in questo momento. Non è necessaria alcuna ulteriore azione.";
+"notification_unavailable_info_phone_type" = "Questo questionario non è disponibile sul tuo sistema operativo.";
+"notification_unavailable_info_empty_questionnaire" = "Questo questionario è vuoto. I ricercatori non lo hanno ancora riempito di contenuti e pertanto non è disponibile. Non è necessaria alcuna ulteriore azione.";
+"reward_current_amount" = "Importo attuale della ricompensa: %.02f %1$@";
+"reward_final_amount" = "Ricompensa guadagnata: %.02f %1$@";
+"reward_generate_code" = "Genera codice ricompensa";
+"reward_code_request" = "Richiedi codice ricompensa";
+"reward_code_request_action" = "Richiedi";
+"frequently_asked_questions" = "Domande frequenti";
+"warning_study_ently" = "Questo è l'elenco degli studi aperti presso la Karl Landsteiner University. Se desideri partecipare a uno studio presso un'altra istituzione o ti è stato comunicato di utilizzare una chiave di accesso, torna indietro e riprova la procedura di inserimento.";
+"available_languages" = "Questo studio è disponibile nelle seguenti lingue:";
+"select_language_instruction" = "Seleziona la lingua in cui deve essere visualizzato lo studio. Tieni presente che questa impostazione influisce solo sul testo dello studio stesso. L'interfaccia dell'applicazione dipende dalla lingua di sistema e non cambierà.";
+"notification_unavailable_title_os" = "Questionario non disponibile sul tuo telefono";
+"notification_unavailable_info_already_filled_out" = "Questo questionario può essere compilato una sola volta per notifica. Hai già compilato questo questionario, ma ESMira non è riuscita a rimuovere la notifica. Non è necessaria alcuna ulteriore azione.";
+"reward_code_request_info_calculation" = "Puoi generare un codice ricompensa UNA SOLA VOLTA! Se lo generi ora, l'importo della tua ricompensa non aumenterà più. Eventuali questionari aggiuntivi che compilerai non verranno conteggiati ai fini della ricompensa.";
+"notification_unavailable_info_notification_timeout" = "Questo questionario può essere compilato solo entro %1$d minuti dall'invio della notifica. ESMira non è riuscita a rimuovere la notifica e ci hai cliccato sopra dopo %2$d minuti. Non è necessaria alcuna ulteriore azione.";
+"notification_unavailable_info_specific_time" = "Questo questionario può essere compilato solo dalle %1$@ alle %2$@. Hai cliccato sulla notifica al di fuori di questa fascia oraria. Non è necessaria alcuna ulteriore azione.";
+"notification_unavailable_info_script_filter" = "Questo questionario non è attualmente disponibile a causa di una condizione dinamica impostata dai ricercatori. Questa condizione potrebbe essere cambiata dall'invio della notifica e ESMira non è riuscita a rimuoverla. Non è necessaria alcuna ulteriore azione.";
+"notification_unavailable_info_inactive" = "Questo questionario non è più disponibile da quando è stata inviata la notifica e ESMira non è riuscita a rimuoverla. Non è necessaria alcuna ulteriore azione.";
