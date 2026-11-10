@@ -122,7 +122,7 @@
 "today" = "Vandaag";
 "sync_now" = "Nu synchroniseren";
 "word_and" = "en";
-"data_will_be_sent_to_app_developer" = "Het foutrapport wordt naar de app-ontwikkelaar (%1$s) gestuurd. We willen benadrukken dat het foutrapport geen persoonlijke of vragenlijstgegevens bevat!";
+"data_will_be_sent_to_app_developer" = "Het foutrapport wordt naar de app-ontwikkelaar (%1$@) gestuurd. We willen benadrukken dat het foutrapport geen persoonlijke of vragenlijstgegevens bevat!";
 "north_abr" = "N";
 "east_abr" = "O";
 "about_ESMira_description" = "ESMira is een platform bestaande uit een server en mobiele app (Android, iOS), ontwikkeld voor onderzoeksprojecten met Experience Sampling Method (ESM)-ontwerpen. ESMira biedt een zeer eenvoudig installatieproces en gebruiksgemak – terwijl het gratis, gedecentraliseerd en open source is.";
