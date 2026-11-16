@@ -21,10 +21,13 @@ import android.content.res.Configuration
 import android.os.Bundle
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.LocationOn
@@ -37,6 +40,8 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.content.ContextCompat
+import androidx.core.locationbutton.compose.LocationButton
+import androidx.core.locationbutton.compose.LocationButtonTextType
 import androidx.lifecycle.LifecycleOwner
 import at.jodlidev.esmira.ESMiraSurface
 import at.jodlidev.esmira.sharedCode.DbLogic
@@ -48,6 +53,7 @@ import kotlinx.coroutines.delay
 import java.security.Security
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.time.Duration.Companion.milliseconds
 
 const val maxScanSeconds = 60f
 const val maxScanMilliS = 60L * 1000L
@@ -180,14 +186,6 @@ fun LocationView(input: Input, get: () -> String, save: (String) -> Unit) {
     val progress = remember { mutableStateOf(0f) }
     val ellipsisDots = remember { mutableStateOf(0) }
 
-    val permission = Manifest.permission.ACCESS_FINE_LOCATION
-
-    val permissionLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.RequestPermission()
-    ) {
-        if(it) locationScanner.startScanning()
-    }
-
     val lifecycleOwner: LifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
         onDispose {
@@ -204,7 +202,7 @@ fun LocationView(input: Input, get: () -> String, save: (String) -> Unit) {
                 progress.value = 0f
                 val step = 1f / maxScanSeconds
                 while(progress.value < 1 && locationScanner.isScanning.value) {
-                    delay(1000)
+                    delay(1000.milliseconds)
                     ellipsisDots.value = (ellipsisDots.value + 1) % 3
                     progress.value += step
                 }
@@ -240,15 +238,19 @@ fun LocationView(input: Input, get: () -> String, save: (String) -> Unit) {
             }
         }
 
-        DefaultButtonIconLeft(
-            text = stringResource(R.string.start_scanning),
-            icon = Icons.Default.LocationOn,
-            enabled = !locationScanner.isScanning.value,
-            onClick = {
-                if(ContextCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_GRANTED)
+
+        LocationButton(
+            textType = LocationButtonTextType.UsePreciseLocation,
+            modifier = Modifier.height(48.dp),
+            backgroundColor = MaterialTheme.colorScheme.surface,
+            textColor = MaterialTheme.colorScheme.onSurface,
+            iconTint = MaterialTheme.colorScheme.onSurface,
+            onPermissionResult = { isGranted ->
+                if (locationScanner.isScanning.value) {
+                    locationScanner.stopScanning()
+                } else if (isGranted) {
                     locationScanner.startScanning()
-                else
-                    permissionLauncher.launch(permission)
+                }
             }
         )
     }

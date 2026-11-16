@@ -23,11 +23,11 @@ kotlin {
 }
 
 android {
-    compileSdk = 36
+    compileSdk = 37
     defaultConfig {
         applicationId = "at.jodlidev.esmira"
-        minSdk = 21
-        targetSdk = 36
+        minSdk = 24
+        targetSdk = 37
         versionCode = 239
         versionName = "2.22.5"
 
@@ -68,7 +68,10 @@ dependencies {
     implementation("androidx.compose.runtime:runtime-livedata:$composeVersion") // Integration with observables
     implementation("androidx.compose.foundation:foundation-layout:$composeVersion")
     implementation("androidx.constraintlayout:constraintlayout-compose:1.1.0") //ConstraintLayout (different versioning)
-    
+    implementation("androidx.core.locationbutton:locationbutton-compose:1.0.0-alpha01") // Location Button
+    implementation("com.caverock:androidsvg-aar:1.4")
+    implementation("pl.droidsonroids.gif:android-gif-drawable:1.2.32")
+
     //Custom transitions in compose are not implemented yet, so we need the experimental library:
     //https://issuetracker.google.com/issues/172112072
     //https://issuetracker.google.com/issues/197140101

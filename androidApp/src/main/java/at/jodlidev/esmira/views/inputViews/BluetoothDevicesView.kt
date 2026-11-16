@@ -80,8 +80,8 @@ class BluetoothScanner(val context: Context) {
 	fun finishScanning() {
 		try {
 			if(bluetoothManager.adapter.bluetoothLeScanner != null) { //is null when bluetooth is disabled
-				bluetoothManager.adapter.bluetoothLeScanner.flushPendingScanResults(callback)
-				bluetoothManager.adapter.bluetoothLeScanner.stopScan(callback)
+				bluetoothManager.adapter.bluetoothLeScanner?.flushPendingScanResults(callback)
+				bluetoothManager.adapter.bluetoothLeScanner?.stopScan(callback)
 			}
 		}
 		catch(e: SecurityException) {
@@ -101,7 +101,7 @@ class BluetoothScanner(val context: Context) {
 			devices = HashMap()
 			deviceCount = 0
 			try {
-				bluetoothManager.adapter.bluetoothLeScanner.startScan(callback)
+				bluetoothManager.adapter.bluetoothLeScanner?.startScan(callback)
 			}
 			catch(e: SecurityException) { return false }
 			return true
