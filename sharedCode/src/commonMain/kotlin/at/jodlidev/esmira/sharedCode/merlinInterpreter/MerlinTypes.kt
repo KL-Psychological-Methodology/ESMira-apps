@@ -165,7 +165,13 @@ class MerlinNumber (val value: Double): MerlinType() {
                 MerlinTokenType.OR -> Result.success(createBool(isTruthy() || other.isTruthy()))
                 else -> Result.failure(MerlinRuntimeError(operator, "Invalid binary operator."))
             }
-            is MerlinString -> other.asNumber()?.let { binary(it, operator) } ?: Result.failure(MerlinRuntimeError(operator, "Unable to convert String to number."))
+            is MerlinString -> when(operator.type) {
+                MerlinTokenType.EQUAL_EQUAL -> other.asNumber()?.let { binary(it, operator) } ?: Result.success(createBool(false))
+                MerlinTokenType.EXCLAMATION_EQUAL -> other.asNumber()?.let { binary(it, operator) } ?: Result.success(createBool(true))
+                MerlinTokenType.AND -> Result.success((createBool(isTruthy() && other.isTruthy())))
+                MerlinTokenType.OR -> Result.success((createBool(isTruthy() || other.isTruthy())))
+                else -> other.asNumber()?.let { binary(it, operator) } ?: Result.failure(MerlinRuntimeError(operator, "Unable to convert String to number."))
+            }
             is MerlinNone -> Result.success(MerlinNone)
             is MerlinArray -> wrapped().binary(other, operator)
             else -> Result.failure(MerlinRuntimeError(operator, "Invalid operands for operation."))
