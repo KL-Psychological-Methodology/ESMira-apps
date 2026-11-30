@@ -46,11 +46,19 @@ struct VideoPlayerView: UIViewRepresentable {
 			loadingSuccess = false
 			loadingError = true
 		}
-		func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
-			loadingSuccess = false
-			loadingError = true
-		}
-	}
+        func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+            let nsError = error as NSError
+            
+            // WebKit reports error 204 ("Plug-in handled load") when a media file (mp3, mp4) is opened directly. The file still plays, so this is not a real error.
+            if(nsError.domain == "WebKitErrorDomain" && nsError.code == 204) {
+                loadingSuccess = true
+                loadingError = false
+                return
+            }
+            loadingSuccess = false
+            loadingError = true
+        }
+    }
 	
 	func makeCoordinator() -> Coordinator {
 		Coordinator(self.$loadingSuccess, self.$loadingError)
