@@ -53,6 +53,34 @@ class InputTest : BaseCommonTest() {
 		input.setFile("path/to/file")
 		assertEquals("path/to/file", input.getFileName())
 	}
+
+	@Test
+	fun addFileAndAdditionalValues() {
+		val input = Input()
+		val questionnaire = createJsonObj<Questionnaire>()
+		questionnaire.studyId = getBaseStudyId()
+		input.questionnaire = questionnaire
+		input.setFile(filePath = "path/to/file", additionalValues = mapOf("val1" to testValue2, "val2" to testValue3))
+
+		assertEquals("path/to/file", input.getFileName())
+		assertEquals(testValue2, input.getAdditional("val1"))
+		assertEquals(testValue3, input.getAdditional("val2"))
+	}
+
+	@Test
+	fun callSetFileTwice() {
+		val input = Input()
+		val questionnaire = createJsonObj<Questionnaire>()
+		questionnaire.studyId = getBaseStudyId()
+		input.questionnaire = questionnaire
+
+		input.setFile(filePath = "path/to/file", additionalValues = mapOf("val1" to testValue1))
+
+		input.setFile(filePath = "path/to/file", additionalValues = mapOf("val1" to testValue2))
+
+		assertEquals("path/to/file", input.getFileName())
+		assertEquals(testValue2, input.getAdditional("val1"))
+	}
 	
 	private fun testDynamicInput(random: Boolean) {
 		val name = "dynamic"
@@ -143,6 +171,8 @@ class InputTest : BaseCommonTest() {
 	fun hasScreenTracking() {
 		assertFalse(createJsonObj<Input>().hasScreenOrAppTracking())
 		assertTrue(createJsonObj<Input>("""{"responseType": "app_usage"}""").hasScreenOrAppTracking())
+
+		assertTrue(createJsonObj<Input>("""{"responseType": "app_usage_detailed"}""").hasScreenOrAppTracking())
 	}
 	
 	@Test

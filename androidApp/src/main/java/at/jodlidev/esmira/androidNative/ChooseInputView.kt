@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import at.jodlidev.esmira.sharedCode.data_structure.FileUpload
 import at.jodlidev.esmira.sharedCode.data_structure.Input
 import at.jodlidev.esmira.sharedCode.data_structure.Questionnaire
 import at.jodlidev.esmira.views.inputViews.*
@@ -41,7 +42,8 @@ fun ChooseInputView(questionnaire: Questionnaire, input: Input, modifier: Modifi
 		Spacer(modifier = Modifier.height(10.dp))
 		when(input.type) {
 			Input.TYPES.ambient_light -> AmbientLightView(input, get, setValue)
-			Input.TYPES.app_usage -> AppUsageView(input, get, setAdditionalValue)
+			Input.TYPES.app_usage -> AppUsageView(input, get, setAdditionalValue, false)
+			Input.TYPES.app_usage_detailed -> AppUsageView(input, get, setAdditionalValue, true)
 			Input.TYPES.battery_level -> BatteryLevelView(input, get, setAdditionalValue)
 			Input.TYPES.binary -> BinaryView(input, get, setValue)
 			Input.TYPES.bluetooth_devices -> BluetoothDevicesView(input, get, setAdditionalValue)
