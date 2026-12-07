@@ -10,6 +10,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -23,9 +24,13 @@ import at.jodlidev.esmira.ESMiraSurface
 import at.jodlidev.esmira.R
 import at.jodlidev.esmira.ScreenTrackingReceiver
 import at.jodlidev.esmira.sharedCode.NativeLink
+import at.jodlidev.esmira.sharedCode.data_structure.FileUpload
 import at.jodlidev.esmira.sharedCode.data_structure.Input
 import at.jodlidev.esmira.views.DefaultButton
 import at.jodlidev.esmira.views.ESMiraDialog
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import java.io.File
 import java.lang.ref.WeakReference
 import java.util.Date
 import java.util.concurrent.TimeUnit
@@ -183,7 +188,12 @@ class AppUsageCalculator(context: Context) {
 }
 
 @Composable
-fun AppUsageView(input: Input, get: () -> String, save: (String, Map<String, String>) -> Unit) {
+fun AppUsageView(
+    input: Input,
+    get: () -> String,
+    save: (String, Map<String, String>) -> Unit,
+    isDetailedView: Boolean
+) {
     val appUsageCalculator = AppUsageCalculator(LocalContext.current)
     val now = NativeLink.getNowMillis()
     val to = NativeLink.getMidnightMillis()
@@ -216,26 +226,69 @@ fun AppUsageView(input: Input, get: () -> String, save: (String, Map<String, Str
         val yesterdayPair = appUsageCalculator.countTotalEvents(from, to)
         yesterdayUsageCount = yesterdayPair.count
         yesterdayUsageTime = yesterdayPair.totalTime
-        yesterdayUsageProtocol = listOf() // Currently not implemented
+        yesterdayUsageProtocol = yesterdayPair.events
         yesterdayUsageProtocolString = yesterdayPair.getEventsString()
 
         val todayPair = appUsageCalculator.countTotalEvents(to, now)
         todayUsageCount = todayPair.count
         todayUsageTime = todayPair.totalTime
-        todayUsageProtocol = listOf() // Currently not implemented
+        todayUsageProtocol = todayPair.events
         todayUsageProtocolString = todayPair.getEventsString()
     }
 
-    save(
-        if (yesterdayUsageCount > 0 && todayUsageCount > 0) "1" else "0", mapOf(
-            Pair("usageCountYesterday", yesterdayUsageCount.toString()),
-            Pair("usageCountToday", todayUsageCount.toString()),
-            Pair("usageTimeYesterday", yesterdayUsageTime.toString()),
-            Pair("usageTimeToday", todayUsageTime.toString()),
-            Pair("usageProtocolYesterday", yesterdayUsageProtocolString),
-            Pair("usageProtocolToday", todayUsageProtocolString)
+    if (isDetailedView) {
+        val context = LocalContext.current
+
+        LaunchedEffect(Unit) {
+            val csv = buildString {
+                appendLine("day;start;end")
+                for ((start, end) in yesterdayUsageProtocol) {
+                    val day = "yesterday"
+                    val s = round(start / 1000.0).toLong()
+                    val e = round(end / 1000.0).toLong()
+                    appendLine("$day;$s;$e")
+                }
+                for ((start, end) in todayUsageProtocol) {
+                    val day = "today"
+                    val s = round(start / 1000.0).toLong()
+                    val e = round(end / 1000.0).toLong()
+                    appendLine("$day;$s;$e")
+                }
+            }
+
+            val folder = File(context.filesDir, "app_usage")
+            folder.mkdir()
+            val file = input.getFileName()?.let { File(it) } ?: File(
+                folder,
+                "${System.currentTimeMillis()}.csv"
+            )
+
+            withContext(Dispatchers.IO) {
+                file.writeText(csv)
+            }
+            input.setFile(
+                file.absolutePath, FileUpload.DataTypes.Data, mapOf(
+                    Pair("usageCountYesterday", yesterdayUsageCount.toString()),
+                    Pair("usageCountToday", todayUsageCount.toString()),
+                    Pair("usageTimeYesterday", yesterdayUsageTime.toString()),
+                    Pair("usageTimeToday", todayUsageTime.toString())
+                )
+            )
+        }
+    } else {
+
+        save(
+            if (yesterdayUsageCount > 0 && todayUsageCount > 0) "1" else "0", mapOf(
+                Pair("usageCountYesterday", yesterdayUsageCount.toString()),
+                Pair("usageCountToday", todayUsageCount.toString()),
+                Pair("usageTimeYesterday", yesterdayUsageTime.toString()),
+                Pair("usageTimeToday", todayUsageTime.toString()),
+                Pair("usageProtocolYesterday", yesterdayUsageProtocolString),
+                Pair("usageProtocolToday", todayUsageProtocolString)
+            )
         )
-    )
+
+    }
 
     AppUsageTableView(
         yesterdayUsageCount,
@@ -245,7 +298,7 @@ fun AppUsageView(input: Input, get: () -> String, save: (String, Map<String, Str
         todayUsageTime,
         todayUsageProtocol,
         displayAppUsage,
-        input.packageId
+        input.packageId,
     )
 }
 
@@ -275,7 +328,7 @@ fun AppUsageTableView(
     todayUsageTime: Long,
     todayUsageProtocol: List<Pair<Long, Long>>,
     displayAppUsage: Boolean,
-    packageId: String
+    packageId: String,
 ) {
     val context = LocalContext.current
     val todayUsageTimeFormatted = formatTime(context, todayUsageTime)
@@ -289,7 +342,7 @@ fun AppUsageTableView(
         )
 
 
-        if(todayUsageCount > 0 || yesterdayUsageCount > 0){
+        if (todayUsageCount > 0 || yesterdayUsageCount > 0) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -331,80 +384,79 @@ fun AppUsageTableView(
                     }
                 }
             }
-            if (packageId != "") {
-                if (showDetailedData.value) {
+            if (showDetailedData.value) {
 
-                    ESMiraDialog(
-                        content = {
-                            LazyColumn(
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
-                                item {
-                                    if (displayAppUsage) {
-                                        Text(
-                                            packageId,
-                                            fontSize = MaterialTheme.typography.labelLarge.fontSize,
-                                            modifier = Modifier.padding(start = 10.dp)
-                                        )
-                                        Spacer(modifier = Modifier.height(15.dp))
-                                    }
-                                }
-                                item {
+                ESMiraDialog(
+                    content = {
+                        LazyColumn(
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            item {
+                                if (displayAppUsage) {
                                     Text(
-                                        stringResource(R.string.app_usage_sessions_yesterday),
-                                        fontWeight = FontWeight.Bold
+                                        packageId,
+                                        fontSize = MaterialTheme.typography.labelLarge.fontSize,
+                                        modifier = Modifier.padding(start = 10.dp)
                                     )
-                                }
-                                item {
-                                    if (yesterdayUsageProtocol.isEmpty()) {
-                                        Text(stringResource(R.string.app_usage_sessions_no_data_yesterday))
-                                    }
-                                }
-                                items(yesterdayUsageProtocol) { item ->
-                                    val start = NativeLink.formatTime(item.first)
-                                    val end = NativeLink.formatTime(item.second)
-                                    Column {
-                                        Text("$start - $end")
-                                    }
-                                }
-
-                                item { Spacer(modifier = Modifier.height(15.dp)) }
-
-                                item {
-                                    Text(
-                                        stringResource(R.string.app_usage_sessions_today),
-                                        fontWeight = FontWeight.Bold
-                                    )
-                                }
-                                item {
-                                    if (todayUsageProtocol.isEmpty()) {
-                                        Text(stringResource(R.string.app_usage_sessions_no_data_today))
-                                    }
-                                }
-                                items(todayUsageProtocol) { item ->
-                                    val start = NativeLink.formatTime(item.first)
-                                    val end = NativeLink.formatTime(item.second)
-                                    Column {
-                                        Text("$start - $end")
-                                    }
+                                    Spacer(modifier = Modifier.height(15.dp))
                                 }
                             }
-                        },
-                        confirmButtonLabel = stringResource(R.string.ok_),
-                        onConfirmRequest = { showDetailedData.value = false }
-                    )
-                }
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    DefaultButton(
-                        "Show detailed Data",
-                        onClick = {
-                            showDetailedData.value = true
+                            item {
+                                Text(
+                                    stringResource(R.string.app_usage_sessions_yesterday),
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                            item {
+                                if (yesterdayUsageProtocol.isEmpty()) {
+                                    Text(stringResource(R.string.app_usage_sessions_no_data_yesterday))
+                                }
+                            }
+                            items(yesterdayUsageProtocol) { item ->
+                                val start = NativeLink.formatTime(item.first)
+                                val end = NativeLink.formatTime(item.second)
+                                Column {
+                                    Text("$start - $end")
+                                }
+                            }
+
+                            item { Spacer(modifier = Modifier.height(15.dp)) }
+
+                            item {
+                                Text(
+                                    stringResource(R.string.app_usage_sessions_today),
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                            item {
+                                if (todayUsageProtocol.isEmpty()) {
+                                    Text(stringResource(R.string.app_usage_sessions_no_data_today))
+                                }
+                            }
+                            items(todayUsageProtocol) { item ->
+                                val start = NativeLink.formatTime(item.first)
+                                val end = NativeLink.formatTime(item.second)
+                                Column {
+                                    Text("$start - $end")
+                                }
+                            }
                         }
-                    )
-                }
+                    },
+                    confirmButtonLabel = stringResource(R.string.ok_),
+                    onConfirmRequest = { showDetailedData.value = false }
+                )
+            }
+
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                DefaultButton(
+                    "Show detailed Data",
+                    onClick = {
+                        showDetailedData.value = true
+                    }
+                )
             }
         } else {
             Text(stringResource(R.string.no_app_usage_yesterday_today))
@@ -435,7 +487,7 @@ fun PreviewAppUsageTableViewForAppUsage() {
                 )
             ),
             true,
-            "at.jodlidev.esmira"
+            "at.jodlidev.esmira",
         )
     }
 }
@@ -458,7 +510,7 @@ fun PreviewAppUsageTableViewForAppUsageWithOnlyTodayData() {
                 )
             ),
             true,
-            "at.jodlidev.esmira"
+            "at.jodlidev.esmira",
         )
     }
 }
@@ -481,7 +533,7 @@ fun PreviewAppUsageTableViewForAppUsageWithOnlyYesterdayData() {
             -1,
             listOf(),
             true,
-            "at.jodlidev.esmira"
+            "at.jodlidev.esmira",
         )
     }
 }
@@ -499,7 +551,7 @@ fun PreviewAppUsageTableViewForAppUsageWithNoData() {
             -1,
             listOf(),
             true,
-            "at.jodlidev.esmira"
+            "at.jodlidev.esmira",
         )
     }
 }
@@ -517,7 +569,7 @@ fun PreviewAppUsageTableViewForScreenTracking() {
             Random.nextLong(1000L * 60 * 5, 1000L * 60 * 300),
             listOf(),
             false,
-            ""
+            "",
         )
     }
 }

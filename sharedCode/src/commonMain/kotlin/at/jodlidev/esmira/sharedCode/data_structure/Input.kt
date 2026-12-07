@@ -28,6 +28,7 @@ class Input internal constructor( ) {
 	enum class TYPES {
 		ambient_light,
 		app_usage,
+		app_usage_detailed,
 		battery_level,
 		binary,
 		bluetooth_devices,
@@ -171,13 +172,21 @@ class Input internal constructor( ) {
 	 * For connecting a File with this input
 	 * Saves a [FileUpload], sets [FileUpload.identifier] in [_value] and calls [QuestionnaireCache.saveCacheValue]
 	 * Cannot be combined with [setValue]
+	 * @param additionalValues Optional. Saved together with the file, [_value] keeps the file identifier
 	 */
-	fun setFile(filePath: String, dataType: FileUpload.DataTypes = FileUpload.DataTypes.Image) {
+	fun setFile(filePath: String, dataType: FileUpload.DataTypes = FileUpload.DataTypes.Image, additionalValues: Map<String, String>? = null) {
 		val currentValue = getValue() // will also set _value
+
+		if(additionalValues != null) {
+			this.additionalValues.clear()
+			this.additionalValues.putAll(additionalValues)
+		}
+
 		if(currentValue.isNotEmpty()) {
 			DbLogic.getFileUploadByIdentifier(currentValue)?.let { fileUpload ->
 				if(addedFiles.find { it.identifier == fileUpload.identifier } == null)
 					addedFiles.add(fileUpload)
+				QuestionnaireCache.saveCacheValue(questionnaire.id, name, getBackupString())
 				return
 			}
 		}
@@ -187,6 +196,19 @@ class Input internal constructor( ) {
 		fileUpload.save()
 		addedFiles.add(fileUpload)
 		_value = fileUpload.identifier.toString()
+		QuestionnaireCache.saveCacheValue(questionnaire.id, name, getBackupString())
+	}
+
+	/**
+	 * For setting additional values after [setFile]
+	 * Does not change [_value]
+	 */
+	fun setAdditionalValues(additionalValues: Map<String, String>) {
+		getValue()
+
+		this.additionalValues.clear()
+		this.additionalValues.putAll(additionalValues)
+
 		QuestionnaireCache.saveCacheValue(questionnaire.id, name, getBackupString())
 	}
 	fun getFileName(): String? {
@@ -304,10 +326,10 @@ class Input internal constructor( ) {
 	}
 	
 	internal fun hasScreenTracking(): Boolean {
-		return type == TYPES.app_usage && packageId.isEmpty()
+		return (type == TYPES.app_usage || type == TYPES.app_usage_detailed) && packageId.isEmpty()
 	}
 	internal fun hasScreenOrAppTracking(): Boolean {
-		return type == TYPES.app_usage
+		return type == TYPES.app_usage || type == TYPES.app_usage_detailed
 	}
 	
 	internal fun fillIntoDataSet(dataSet: DataSet) {
