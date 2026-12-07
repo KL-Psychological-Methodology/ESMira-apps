@@ -299,7 +299,6 @@ fun AppUsageView(
         todayUsageProtocol,
         displayAppUsage,
         input.packageId,
-        isDetailedView
     )
 }
 
@@ -330,7 +329,6 @@ fun AppUsageTableView(
     todayUsageProtocol: List<Pair<Long, Long>>,
     displayAppUsage: Boolean,
     packageId: String,
-    isDetailed: Boolean
 ) {
     val context = LocalContext.current
     val todayUsageTimeFormatted = formatTime(context, todayUsageTime)
@@ -448,18 +446,17 @@ fun AppUsageTableView(
                     onConfirmRequest = { showDetailedData.value = false }
                 )
             }
-            if (isDetailed) {
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    DefaultButton(
-                        "Show detailed Data",
-                        onClick = {
-                            showDetailedData.value = true
-                        }
-                    )
-                }
+
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                DefaultButton(
+                    "Show detailed Data",
+                    onClick = {
+                        showDetailedData.value = true
+                    }
+                )
             }
         } else {
             Text(stringResource(R.string.no_app_usage_yesterday_today))
@@ -491,7 +488,6 @@ fun PreviewAppUsageTableViewForAppUsage() {
             ),
             true,
             "at.jodlidev.esmira",
-            false
         )
     }
 }
@@ -515,7 +511,6 @@ fun PreviewAppUsageTableViewForAppUsageWithOnlyTodayData() {
             ),
             true,
             "at.jodlidev.esmira",
-            false
         )
     }
 }
@@ -539,7 +534,6 @@ fun PreviewAppUsageTableViewForAppUsageWithOnlyYesterdayData() {
             listOf(),
             true,
             "at.jodlidev.esmira",
-            false
         )
     }
 }
@@ -558,7 +552,6 @@ fun PreviewAppUsageTableViewForAppUsageWithNoData() {
             listOf(),
             true,
             "at.jodlidev.esmira",
-            false
         )
     }
 }
@@ -577,7 +570,6 @@ fun PreviewAppUsageTableViewForScreenTracking() {
             listOf(),
             false,
             "",
-            false
         )
     }
 }
