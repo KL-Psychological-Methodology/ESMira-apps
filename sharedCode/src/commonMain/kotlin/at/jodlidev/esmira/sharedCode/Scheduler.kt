@@ -83,6 +83,18 @@ object Scheduler {
 			}
 		}
 	}
+
+	fun checkSignalTimeFilterOverlap(signalTime: SignalTime): Boolean {
+		val questionnaire = signalTime.questionnaire
+		if(!questionnaire.completableAtSpecificTime) {
+			return true
+		}
+		val filterInterval = Interval(questionnaire.completableAtSpecificTimeStart, questionnaire.completableAtSpecificTimeEnd)
+		val signalTimeStart = signalTime.startTimeOfDay
+		val signalTimeEnd = if(signalTime.random){signalTime.endTimeOfDay}else{signalTime.startTimeOfDay}
+		val signalTimeInterval = Interval(signalTimeStart, signalTimeEnd)
+		return filterInterval.getOverlaps(signalTimeInterval).size == 1
+	}
 	
 	fun checkMissedAlarms(missedAlarmsAsBroken: Boolean = false) {
 		//on IOS we can assume that all notifications have been issued or noticed by reactToBootOrTimeChange()
