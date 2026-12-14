@@ -84,13 +84,14 @@ struct ChangeSchedulesView: View {
                     }
                 }
                 if(self.signalTime.questionnaire.completableAtSpecificTime) {
+                    let midnightMillis = NativeLink().getMidnightMillis(timestamp: -1)
                     Spacer()
                     HStack() {
                         if(self.filterError) {
                             Image(systemName: "exclamationmark.circle.fill").foregroundColor(.red)
                             Spacer()
                         }
-                        Text(String(format: NSLocalizedString("info_schedule_specific_time_filter", comment: ""), NativeLink().formatTime(ms: Int64( self.signalTime.questionnaire.completableAtSpecificTimeStart)), NativeLink().formatTime(ms:Int64(self.signalTime.questionnaire.completableAtSpecificTimeEnd))))
+                        Text(String(format: NSLocalizedString("info_schedule_specific_time_filter", comment: ""), NativeLink().formatTime(ms: midnightMillis + Int64( self.signalTime.questionnaire.completableAtSpecificTimeStart)), NativeLink().formatTime(ms: midnightMillis + Int64(self.signalTime.questionnaire.completableAtSpecificTimeEnd))))
                     }
                 }
 			}
