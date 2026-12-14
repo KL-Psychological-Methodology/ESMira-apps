@@ -168,11 +168,12 @@ class ChangeSchedulesDialogActivity : ComponentActivity() {
                 )
             }
             if (hasSpecificTimeFilter) {
+                val midnightMillis = NativeLink.getMidnightMillis()
                 Text(
                     stringResource(
                         R.string.info_schedule_specific_time_filter,
-                        NativeLink.formatTime(signalTime.questionnaire.completableAtSpecificTimeStart.toLong()),
-                        NativeLink.formatTime(signalTime.questionnaire.completableAtSpecificTimeEnd.toLong())
+                        NativeLink.formatTime(midnightMillis + signalTime.questionnaire.completableAtSpecificTimeStart.toLong()),
+                        NativeLink.formatTime(midnightMillis + signalTime.questionnaire.completableAtSpecificTimeEnd.toLong())
                     ),
 					color = if(showFilterWarning.value) { MaterialTheme.colorScheme.error } else {
 						MaterialTheme.colorScheme.onSurface },
